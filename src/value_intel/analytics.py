@@ -1,6 +1,8 @@
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
+from .scoring_model import train_and_score
+
 
 def compute_finance_signals(df: pd.DataFrame) -> pd.DataFrame:
     """Compute key finance signals for corporate value analysis."""
@@ -47,12 +49,13 @@ def compute_finance_signals(df: pd.DataFrame) -> pd.DataFrame:
         + (1 - analysis["score_capex_ratio"]) * 0.1
         + analysis["score_cash_conversion"] * 0.08
     )
+    analysis["neural_score"] = train_and_score(analysis)
     return analysis
 
 
 def rank_companies(df: pd.DataFrame, top_k: int = 3) -> pd.DataFrame:
-    """Return the top-ranked companies by strategy signal score."""
-    ranked = df.sort_values(by="strategy_signal_score", ascending=False).reset_index(drop=True)
+    """Return the top-ranked companies by neural signal score."""
+    ranked = df.sort_values(by="neural_score", ascending=False).reset_index(drop=True)
     return ranked.head(top_k)
 
 

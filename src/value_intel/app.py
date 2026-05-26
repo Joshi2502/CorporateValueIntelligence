@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from .analytics import compute_finance_signals, rank_companies
+from .anomaly import detect_anomalies
 from .data_ingest import create_sample_financial_data
 from .llm_report import generate_corporate_finance_brief
 
@@ -18,7 +19,7 @@ def format_company_insights(row) -> str:
         f"  ROE: {row['return_on_equity']:.2%}\n"
         f"  Debt/Equity: {row['debt_to_equity']:.2f}\n"
         f"  Cash conversion: {row['cash_conversion_ratio']:.2f}\n"
-        f"  Strategy signal score: {row['strategy_signal_score']:.3f}\n"
+        f"  Neural signal score (PyTorch): {row['neural_score']:.3f}\n"
     )
 
 
@@ -57,6 +58,12 @@ def main() -> None:
     ]
     report_lines.extend(format_company_insights(row) for _, row in top_companies.iterrows())
     report_lines.append("\nPeer benchmarking and narrative support can be added with enterprise data sources and LLM integration.\n")
+
+    errors, flags = detect_anomalies(analysis)
+    report_lines.append("\nAnomaly Detection (TensorFlow/Keras autoencoder):\n")
+    for i, (_, row) in enumerate(analysis.iterrows()):
+        status = "FLAGGED" if flags[i] else "normal"
+        report_lines.append(f"  {row['company']}: reconstruction error={errors[i]:.5f}  [{status}]")
 
     if not args.no_llm:
         top = top_companies.iloc[0]

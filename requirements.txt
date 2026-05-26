@@ -3,3 +3,5 @@ numpy>=1.25
 scikit-learn>=1.4
 python-dotenv>=1.0
 openai>=1.0
+torch>=2.0
+tensorflow>=2.16
