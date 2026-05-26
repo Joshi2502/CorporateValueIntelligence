@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: value-intel
+Version: 0.1.0
+Requires-Python: >=3.10
+Requires-Dist: pandas>=2.0
+Requires-Dist: numpy>=1.25
+Requires-Dist: scikit-learn>=1.4
+Requires-Dist: python-dotenv>=1.0
+Requires-Dist: openai>=1.0

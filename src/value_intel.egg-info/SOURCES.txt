@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/value_intel/__init__.py
+src/value_intel/analytics.py
+src/value_intel/app.py
+src/value_intel/data_ingest.py
+src/value_intel/llm_report.py
+src/value_intel.egg-info/PKG-INFO
+src/value_intel.egg-info/SOURCES.txt
+src/value_intel.egg-info/dependency_links.txt
+src/value_intel.egg-info/requires.txt
+src/value_intel.egg-info/top_level.txt
